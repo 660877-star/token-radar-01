@@ -1,3 +1,28 @@
+// Token Radar — entrypoint for the make.fun token-radar-01 bounty (Node 22, stdlib only).
+//
+// What this program does, end to end:
+//   1. Read the sealed DefiLlama snapshot from --input (a snapshot.json file or a
+//      directory holding one), defaulting to the sealed /input mount the grader provides.
+//   2. Score every pre-token protocol with the five-factor model in lib/model.ts and rank
+//      the board by implied value, strictly descending, with the 40-protocol watchlist
+//      fully covered and no protocol recorded as having no token.
+//   3. Refuse a board the gate would reject (boardIssue) before writing anything, so a
+//      bad model never ships a half-finished output directory.
+//   4. Write board.json (the ranked board) and data.js (the same board, as a script the
+//      static dashboard reads), so the page and the file always agree.
+//   5. Copy the static dashboard/ (index.html, app.css, app.js) and the three entry
+//      screenshots/ (board, detail, filtered) into the output directory.
+//   6. Write dossier.json last: it summarises the whole output, and the scorer rebuilds
+//      it from this directory and compares bytes, so nothing may change after it is written.
+//
+// The five model factors (lib/model.ts): TVL, size decay, 7-day growth (clamped),
+// maturity and chain reach; no protocol name is ever special-cased.
+// The three screenshots are the board, a protocol detail view and a filtered view;
+// fewer than three is a hard stop, as is a name outside letters, digits and . _ -.
+//
+// The model, the dashboard and the six-step farm plans live in lib/model.ts and in
+// dashboard/; this file only wires them together and enforces the gate's shape.
+// Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output (see the note below).
 // A working token-radar-01 entry (Node 22, standard library only).
 //
 // The program reads the sealed snapshot from /input/snapshot.json (or --input <file|dir>), scores every

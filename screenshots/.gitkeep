@@ -1,1 +1,2 @@
-# Placeholder: the three entry screenshots (board.png, detail.png, filtered.png) live here.
+# The entry's three screenshots live in this folder (board, detail, filtered views).
+# Git keeps an otherwise-empty folder only when it holds a file, so this placeholder stays.
