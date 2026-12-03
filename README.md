@@ -52,7 +52,7 @@ gas; times are per step.
 
 ```sh
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input token-radar-01-kit/input/snapshot.json
-node token-radar-01-kit/cli/makefun.mjs check --out out
+node token-radar-01-kit/cli/makefun.mjs check --kit token-radar-01-kit --repo . --commit <commit-sha>
 ```
 
 Screenshots live in `screenshots/` (board, detail, filtered). The dashboard renders
